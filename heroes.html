@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIALYSIS HEROES – أبطالنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container page-header-grid">
+        <div class="folio-num">01</div>
+        <div>
+          <h1 class="page-title">أبطالنا – OUR HEROES</h1>
+          <p class="page-lead">مساحة مخصصة لإبراز قوة الأطفال المشاركين وهواياتهم وإنجازاتهم بلغة إنسانية مشجعة، مع الالتزام الكامل بخصوصية الطفل وموافقة ولي الأمر.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="notice-bar notice-bar--privacy" style="margin-bottom:1.5rem;">
+          <span><strong>حماية خصوصية الأطفال أولوية:</strong> لا تُنشر أي تفاصيل طبية أو معلومات شخصية حساسة، ولا يظهر الاسم أو العمر أو الصورة إلا بعد موافقة ولي الأمر من لوحة الإدارة. البطاقات الحالية تمثل نماذج تجريبية واضحة قابلة للإدارة أو الإخفاء.</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="form-group" style="flex:1;min-width:220px;">
+            <label class="form-label" for="heroes-search">ابحث بالاسم أو اللقب البطولي</label>
+            <input class="form-control" id="heroes-search" type="search" placeholder="مثال: بطل الأمل، زياد، صانعة الابتسامة...">
+          </div>
+          <div class="form-group" style="min-width:190px;">
+            <label class="form-label" for="heroes-age-filter">الفئة العمرية (للمصرّح بعرضه)</label>
+            <select class="form-control" id="heroes-age-filter">
+              <option value="all">جميع الأبطال</option>
+              <option value="5-8">5–8 سنوات</option>
+              <option value="9-12">9–12 سنة</option>
+              <option value="13-17">13–17 سنة</option>
+            </select>
+          </div>
+          <div class="form-group" style="align-self:flex-end;">
+            <button type="button" class="btn btn-ghost" id="heroes-reset-filter">إعادة ضبط البحث</button>
+          </div>
+        </div>
+
+        <div id="heroes-count-bar" style="margin-bottom:1rem;font-size:0.9rem;color:var(--ink-secondary);font-weight:600;"></div>
+        <div class="grid-3" id="heroes-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/logo-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/heroes.js"></script>
+</body>
+</html>

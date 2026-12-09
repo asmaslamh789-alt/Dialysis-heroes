@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIALYSIS HEROES – الأنشطة التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container page-header-grid">
+        <div class="folio-num">05</div>
+        <div>
+          <span class="badge badge--gold" style="margin-bottom:0.5rem;">INTERACTIVE FEATURES</span>
+          <h1 class="page-title">الأنشطة والتحديات التفاعلية للأبطال</h1>
+          <p class="page-lead">مساحة آمنة ومبهجة قائمة على التشجيع لا المنافسة: اجمع نجوم الإنجاز وشارات التقدير، العب لعبة اكتشف رسالة الأمل، وأكمل تحديات الأبطال البسيطة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Encouragement Stars & Badges (Non-competitive) -->
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-folio">01</span>
+            <div>
+              <h2>نظام النجوم وشارات الإنجاز</h2>
+              <p>نظام تشجيعي خالٍ من المنافسة أو المقارنة بين الأطفال — كل خطوة صغيرة تُحتسب احتفالًا شخصيًا للبطل.</p>
+            </div>
+          </div>
+          <div class="badge badge--gold tabular" id="my-session-stars" style="font-size:0.95rem;padding:0.45rem 1rem;">نجوم اليوم المكتسبة: 0 نجمة</div>
+        </div>
+
+        <div class="grid-3" id="badges-catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. Discover Hope Message Flip-Card Game -->
+    <section class="band band--surface">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-folio">02</span>
+            <div>
+              <h2>لعبة: اكتشف رسالة الأمل</h2>
+              <p>اختر بطاقة مغلقة واضغط عليها لتكشف لك رسالة أمل أو تحديًا إيجابيًا بسيطًا، ثم أعد اللعب برسائل جديدة.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="game-reshuffle-btn">لعب مرة أخرى (بطاقات جديدة)</button>
+        </div>
+
+        <div class="flip-grid" id="hope-flip-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Safe Hero Challenges -->
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-folio">03</span>
+            <div>
+              <h2>تحديات الأبطال الآمنة</h2>
+              <p>تحديات لطيفة وآمنة تمامًا تركز على الإبداع والامتنان والكلمة الطيبة دون أي مجهود بدني أو طبي.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" id="challenges-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Wall of Hope Snapshot & Heroes Achievements Gallery -->
+    <section class="band band--surface">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-folio">04</span>
+            <div>
+              <h2>معرض إنجازات الأبطال وجدار الأمل</h2>
+              <p>لقطات للإنجازات والشهادات والأنشطة المنشورة بعد الموافقات اللازمة، مع إمكانية مشاركة إنجاز جديد للمراجعة.</p>
+            </div>
+          </div>
+          <a class="btn btn-outline btn-sm" href="hope-box.html#wall-of-hope">الانتقال إلى جدار الأمل الكامل</a>
+        </div>
+
+        <div class="grid-3" id="achievements-gallery-grid" style="margin-bottom:2rem;"></div>
+
+        <article class="card">
+          <h3 style="margin:0;font-size:1.2rem;">شارك إنجازًا صغيرًا داخل الموقع</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.9rem;">سيصل الإنجاز إلى الإدارة للمراجعة والتأكد من الخصوصية قبل عرضه في معرض الإنجازات.</p>
+          <form id="gallery-share-form" class="grid-3" style="align-items:end;">
+            <div class="form-group">
+              <label class="form-label" for="gal-hero-name">اسم الطفل / اللقب المعتمد *</label>
+              <input class="form-control" id="gal-hero-name" type="text" required placeholder="مثال: بطل الأمل">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gal-title">عنوان الإنجاز *</label>
+              <input class="form-control" id="gal-title" type="text" required placeholder="مثال: إتمام لوحة تلوين جديدة">
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-turquoise">إرسال الإنجاز للمراجعة</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/logo-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/activities.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* ==========================================================================
+   DIALYSIS HEROES — Design Tokens (Swiss Pediatric Editorial Grid)
+   Palette anchored to the project crest: pure white, neutral grey,
+   deep medical blue, calm turquoise, hope gold, and gentle coral warmth.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-page: #FFFFFF;
+  --bg-surface: #F7F7F8;
+  --bg-tint: #EEF7F8;
+  --bg-gold-tint: #FFF9EB;
+  --bg-coral-tint: #FFF2F3;
+
+  /* Ink & Typography */
+  --ink-primary: #0B2536;
+  --ink-secondary: #345060;
+  --ink-muted: #587280;
+  --ink-inverse: #FFFFFF;
+
+  /* Brand Accents (derived directly from DIALYSIS HEROES crest) */
+  --brand-blue: #005F73;
+  --brand-blue-dark: #004554;
+  --brand-turquoise: #0A9396;
+  --brand-turquoise-soft: #D9F0F1;
+  --brand-gold: #D99616;
+  --brand-gold-bright: #E9A825;
+  --brand-coral: #E04F5F;
+
+  /* Structural Rules */
+  --rule-hairline: #D7E2E6;
+  --rule-medium: #B6CBD3;
+  --rule-strong: #005F73;
+
+  /* Status */
+  --status-success: #0F7B5F;
+  --status-success-bg: #EAF8F3;
+  --status-warning: #A86800;
+  --status-warning-bg: #FFF6E0;
+  --status-danger: #C5303E;
+  --status-danger-bg: #FDECEF;
+
+  /* Typography — Single unified family (IBM Plex Sans Arabic) */
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.85rem;
+  --text-3xl: clamp(1.95rem, 3.6vw, 3.1rem);
+  --text-folio: clamp(2.5rem, 5vw, 4.5rem);
+
+  /* Layout & Geometry */
+  --container-max: 1240px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 520ms;
+}

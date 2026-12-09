@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIALYSIS HEROES – الشهادات الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container page-header-grid">
+        <div class="folio-num">03</div>
+        <div>
+          <span class="badge badge--gold" style="margin-bottom:0.5rem;">DIGITAL HERO CERTIFICATE</span>
+          <h1 class="page-title">الشهادة الرقمية – تكريم أبطال الغسيل الكلوي</h1>
+          <p class="page-lead">صمّم شهادة تكريم أبطال مخصصة باسم الطفل ولقبه البطولي وإنجازه، مع معاينة فورية وتحميل بصيغة PDF عالية الجودة وطباعة مباشرة بحجم A4.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container cert-workspace">
+        <!-- Customizer Form -->
+        <aside class="card">
+          <h2 style="margin:0;font-size:1.3rem;">تخصيص الشهادة</h2>
+          <form id="cert-form" style="display:grid;gap:0.85rem;">
+            <div class="form-group">
+              <label class="form-label" for="cert-child-name">اسم الطفل المعتمد للنشر *</label>
+              <input class="form-control" id="cert-child-name" type="text" required value="بطل الأمل">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cert-type">نوع الشهادة</label>
+              <select class="form-control" id="cert-type"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cert-hero-title">لقب البطل</label>
+              <select class="form-control" id="cert-hero-title"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cert-reason">سبب التكريم أو الإنجاز</label>
+              <textarea class="form-control" id="cert-reason">تقديرًا لشجاعته وروحه المشرقة ومشاركته الفعّالة في رحلة التحدي والأمل.</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cert-template">قالب الشهادة</label>
+              <select class="form-control" id="cert-template">
+                <option value="royal-teal">الأزرق الطبي والتاج الذهبي</option>
+                <option value="swiss-star">الشبكة السويسرية والنجوم</option>
+                <option value="turquoise-hope">التركواز المشرق</option>
+                <option value="hero-shield">درع الأبطال الذهبي</option>
+              </select>
+            </div>
+
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="form-group">
+                <label class="form-label" for="cert-date">تاريخ الإصدار</label>
+                <input class="form-control" id="cert-date" type="date">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cert-serial">رقم الشهادة الفريد</label>
+                <input class="form-control tabular" id="cert-serial" type="text" readonly>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cert-signature">توقيع فريق المشروع</label>
+              <input class="form-control" id="cert-signature" type="text">
+            </div>
+
+            <button type="submit" class="btn btn-primary">إنشاء وتسجيل الشهادة</button>
+          </form>
+        </aside>
+
+        <!-- Live A4 Preview & Actions -->
+        <div style="display:grid;gap:1.25rem;">
+          <div class="toolbar" style="margin-bottom:0;justify-content:space-between;">
+            <strong style="font-size:0.95rem;">معاينة فورية بحجم الطباعة (A4 أفقي)</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button type="button" class="btn btn-gold btn-sm" id="cert-download-pdf">تحميل PDF عالية الجودة</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cert-print-btn">طباعة مباشرة (A4)</button>
+              <button type="button" class="btn btn-turquoise btn-sm" id="cert-share-btn">مشاركة إلكترونية</button>
+            </div>
+          </div>
+
+          <div class="cert-preview-frame">
+            <div class="cert-sheet" id="cert-preview-sheet" data-template="royal-teal">
+              <div class="cert-sheet-border"></div>
+              <div class="cert-head">
+                <div class="cert-logo-sm"><img src="assets/logo.jpg" alt="شعار DIALYSIS HEROES"></div>
+                <div class="cert-center-titles">
+                  <div class="cert-en-label">DIGITAL HERO CERTIFICATE</div>
+                  <h2 class="cert-ar-title" id="prev-cert-type">شهادة بطل الأمل</h2>
+                </div>
+                <div id="prev-cert-shield" style="width:62px;height:62px;display:grid;place-items:center;"></div>
+              </div>
+
+              <div class="cert-body">
+                <span style="font-size:0.9rem;color:var(--ink-secondary);font-weight:600;">يُمنح هذا التكريم بكل فخر وتقدير إلى البطل</span>
+                <div class="cert-recipient" id="prev-child-name">بطل الأمل</div>
+                <div class="cert-hero-title-pill" id="prev-hero-title">اللقب البطولي: بطل الأمل</div>
+                <p class="cert-reason" id="prev-reason"></p>
+              </div>
+
+              <div class="cert-foot">
+                <div>
+                  <div style="color:var(--ink-muted);">تاريخ الإصدار</div>
+                  <strong class="tabular" id="prev-date"></strong>
+                </div>
+                <div style="text-align:center;">
+                  <span class="badge badge--gold tabular" id="prev-serial"></span>
+                </div>
+                <div style="text-align:end;">
+                  <div style="color:var(--ink-muted);">توقيع فريق المشروع</div>
+                  <strong style="color:var(--brand-blue);" id="prev-signature"></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <h3 style="margin:0;font-size:1.15rem;">أحدث الشهادات الصادرة</h3>
+              <span class="badge badge--teal tabular" id="certs-total-badge">0 شهادة</span>
+            </div>
+            <div id="certs-recent-list" class="grid-2" style="gap:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/logo-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/pdf-engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/certificates.js"></script>
+</body>
+</html>

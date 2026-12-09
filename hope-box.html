@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIALYSIS HEROES – صندوق الأمل (A BOX OF HOPE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container page-header-grid">
+        <div class="folio-num">02</div>
+        <div>
+          <span class="badge badge--gold" style="margin-bottom:0.5rem;">A BOX OF HOPE</span>
+          <h1 class="page-title">داخل كل صندوق… رسالة قادرة على صنع ابتسامة</h1>
+          <p class="page-lead">تجربة رقمية تفاعلية مستوحاة من صندوق الأمل الحقيقي. افتح الصندوق لتظهر لك رسالة تشجيع مضيئة، احتفظ برسائلك المفضلة، أو أضف رسالة أمل جديدة تُعرض بعد مراجعتها.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Box of Hope Stage -->
+    <section class="band">
+      <div class="container">
+        <div class="hope-stage">
+          <div class="hope-box-visual" id="hope-box-visual">
+            <div class="hope-particles" id="hope-particles" aria-hidden="true"></div>
+            <div id="hope-box-svg-host"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1rem;position:relative;z-index:2;justify-content:center;">
+              <button type="button" class="btn btn-gold btn-lg" id="open-hope-box-btn">افتح صندوق الأمل</button>
+              <button type="button" class="btn btn-outline btn-sm" id="hope-sound-toggle" aria-pressed="true">الصوت الهادئ: مفعل</button>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:1rem;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <label class="form-label" for="hope-draw-category" style="margin:0;">تصفية رسائل الصندوق حسب النوع:</label>
+              <select class="form-control" id="hope-draw-category" style="width:auto;min-width:210px;">
+                <option value="all">جميع أنواع الرسائل</option>
+              </select>
+            </div>
+
+            <div class="hope-card-reveal" id="hope-card-reveal" aria-live="polite">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+                <span class="badge badge--teal" id="hope-msg-category">صندوق الأمل الرقمي</span>
+                <span class="badge badge--gold" id="hope-msg-sender">DIALYSIS HEROES</span>
+              </div>
+              <p class="hope-quote-text" id="hope-msg-text">اضغط على زر "افتح صندوق الأمل" لفتح الصندوق وتلقي رسالة تشجيع جديدة.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;padding-top:0.75rem;border-top:1px solid var(--rule-hairline);">
+                <button type="button" class="btn btn-primary btn-sm" id="hope-new-msg-btn">افتح رسالة جديدة</button>
+                <button type="button" class="btn btn-outline btn-sm" id="hope-save-msg-btn">احتفظ برسالتي</button>
+                <a class="btn btn-turquoise btn-sm" href="#hope-composer-section" id="hope-jump-composer">أرسل رسالة لبطل</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Messages & Write New Hope Message -->
+    <section class="band band--surface" id="hope-composer-section">
+      <div class="container grid-2" style="align-items:start;">
+        <!-- Compose New Hope Message -->
+        <article class="card">
+          <h2 style="margin:0;font-size:1.35rem;">أرسل رسالة أمل أو تشجيع لبطل</h2>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">تُرسل جميع الرسائل الجديدة للمراجعة من الإدارة قبل نشرها داخل صندوق الأمل ومعرض الرسائل حفاظًا على أمان الأطفال.</p>
+
+          <form id="hope-composer-form" style="display:grid;gap:0.9rem;">
+            <div class="form-group">
+              <label class="form-label" for="msg-type-select">نوع الرسالة</label>
+              <select class="form-control" id="msg-type-select" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="msg-target-hero">توجيه الرسالة إلى</label>
+              <select class="form-control" id="msg-target-hero">
+                <option value="">صندوق الأمل العام (لجميع الأبطال)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="msg-card-style">شكل البطاقة في معرض الأمل</label>
+              <select class="form-control" id="msg-card-style">
+                <option value="gold">بطاقة ذهبية (أمل وإنجاز)</option>
+                <option value="teal">بطاقة تركواز هادئة</option>
+                <option value="navy">بطاقة الأبطال الكحلية</option>
+                <option value="coral">بطاقة القلب الدافئة</option>
+                <option value="white">بطاقة بيضاء نظيفة</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="msg-body-input">نص الرسالة *</label>
+              <textarea class="form-control" id="msg-body-input" required maxlength="360" placeholder="مثال: أنت أقوى مما تتخيل، وكل خطوة تخطوها تستحق الاحتفال..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="msg-sender-input">اسم المرسل</label>
+              <input class="form-control" id="msg-sender-input" type="text" placeholder="اكتب اسمك أو لقبك">
+            </div>
+
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;cursor:pointer;">
+              <input type="checkbox" id="msg-anon-check">
+              <span>إرسال الرسالة دون اسم (مجهول)</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary">إرسال الرسالة للمراجعة</button>
+          </form>
+        </article>
+
+        <!-- Saved Messages Pocket -->
+        <article class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <h2 style="margin:0;font-size:1.35rem;">رسائلي المحفوظة</h2>
+            <span class="badge badge--gold tabular" id="saved-msgs-count">0 محفوظة</span>
+          </div>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">الرسائل التي احتفظت بها أثناء فتح صندوق الأمل لتعود إليها في أي وقت.</p>
+          <div id="saved-msgs-list" style="display:grid;gap:0.75rem;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Wall of Hope / Approved Gallery -->
+    <section class="band" id="wall-of-hope">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-folio">03</span>
+            <div>
+              <h2>معرض وجدار رسائل الأمل – WALL OF HOPE</h2>
+              <p>الرسائل المعتمدة من إدارة المشروع، مرتبة مع تثبيت الرسائل المميزة في المقدمة.</p>
+            </div>
+          </div>
+          <select class="form-control" id="wall-filter-category" style="width:auto;min-width:210px;">
+            <option value="all">جميع التصنيفات</option>
+          </select>
+        </div>
+
+        <div class="grid-3" id="wall-messages-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/logo-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/hope-box.js"></script>
+</body>
+</html>
